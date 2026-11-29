@@ -1831,6 +1831,28 @@
             border:1px solid rgba(255,255,255,.14);
             box-shadow:0 30px 100px #000a;color:var(--text-primary);
         }
+        #customSiteModal .custom-modal{
+            display:flex;flex-direction:column;align-items:stretch;
+            width:min(560px,100%);
+            max-height:min(88vh,calc(100vh - 40px));overflow-x:hidden;
+            overscroll-behavior:contain;
+        }
+        #customSiteModal .custom-modal > *{max-width:100%;min-width:0}
+        #customSiteModal .custom-modal input,
+        #customSiteModal .custom-modal textarea,
+        #customSiteModal .custom-modal select,
+        #customSiteModal .custom-details-fields,
+        #customSiteModal .btn-row,
+        #customSiteModal .custom-site-list,
+        #customSiteModal .custom-site-extras-row{width:100%;min-width:0}
+        #customSiteModal .custom-site-extras-row{display:flex;flex-wrap:wrap}
+        @media(max-width:480px){
+            #customSiteModal.custom-modal-backdrop{padding:12px}
+            #customSiteModal .custom-modal{
+                width:100%;max-height:min(88vh,calc(100vh - 24px));
+                padding:18px;border-radius:16px;
+            }
+        }
         .custom-modal h2{
             font-size:1.1rem;font-weight:700;margin-bottom:6px;
             background:var(--accent-gradient);
@@ -2939,10 +2961,34 @@
   <p>Your name also appears in the Joke Clock greeting. Use a nickname, not your full real name.</p>
 </details>
 
-<details class="aura-term" data-term="filter bar tag buttons categories fun study security ai games android pc">
+<details class="aura-term" data-term="filter bar tag buttons categories ai entertainment education productivity music gaming platforms integrations">
   <summary><strong>Filter Bar</strong> <span class="aura-term-tag">Core</span></summary>
-  <p>The horizontal row of pill buttons above the card grid. Clicking one narrows the visible cards to that tag — for example <strong>Games</strong>, <strong>Study</strong>, <strong>Android</strong>, <strong>AI</strong>, <strong>Security</strong>, <strong>CodePen</strong>, <strong>Music</strong>, <strong>3D</strong>, <strong>Minecraft</strong>, <strong>Torrents</strong>, <strong>Aviation</strong> and so on.</p>
+  <p>The horizontal row of pill buttons above the card grid. Filters are built from the directory and include primary categories such as <strong>AI</strong>, <strong>Entertainment</strong>, <strong>Education</strong>, <strong>Productivity</strong>, <strong>Music</strong>, and <strong>Gaming</strong>, plus available platforms, integrations, and selected sub-tags such as <strong>Downloader</strong> and <strong>Resource Packs</strong>.</p>
   <p>"All" resets the filter. You can combine filters with the search box — search first, then click a tag, and both apply together.</p>
+</details>
+
+<details class="aura-term" data-term="custom categories category chips icon color drag reorder search tag manager">
+  <summary><strong>Custom Categories</strong> <span class="aura-term-tag">New</span></summary>
+  <p>Custom categories are personalised directory chips you can create above the card grid. Each category can have a name, emoji/icon, colour and keyword rules for matching related cards.</p>
+  <p>Clicking a category chip applies that category as a filter. The small search icon beside a category also searches for that category's keywords, making it a quick shortcut instead of typing manually.</p>
+</details>
+
+<details class="aura-term" data-term="category manager add edit remove reorder drag category chips icon color keyword search rules reset">
+  <summary><strong>Category Manager</strong> <span class="aura-term-tag">New</span></summary>
+  <p>The Category Manager lets you create, rename, recolour and remove custom categories. A category row contains an icon field, display name, colour swatch, optional search keywords and an optional direct search term.</p>
+  <p>Use the arrow controls or drag the category handle to reorder chips. Changes are saved locally in the browser, so they return with your next Aura Lab session on the same browser and device.</p>
+</details>
+
+<details class="aura-term" data-term="category chip active drag over search icon keyword filter pill custom tag">
+  <summary><strong>Category Chips</strong> <span class="aura-term-tag">New</span></summary>
+  <p>A category chip is a visual shortcut for filtering or searching. It shows the custom icon and name, uses the selected colour for its highlight, and turns active when selected.</p>
+  <p>The ⌕ icon on a chip performs a category search immediately; dragging another chip over it can display reorder feedback while managing category order.</p>
+</details>
+
+<details class="aura-term" data-term="tag meaning sub tag platform integration category chip auto generate custom site tags data visualization resource packs">
+  <summary><strong>Tags, Platforms &amp; Integrations</strong> <span class="aura-term-tag">New</span></summary>
+  <p><strong>Tags</strong> describe what a card does or contains. <strong>Platforms</strong> show where it works, such as Android, Windows or iOS. <strong>Integrations</strong> show connected services or formats, such as Discord, Steam or APIs.</p>
+  <p>A custom site's <strong>Auto-generate tags</strong> feature analyses its title, URL and description for likely categories and topics. Generated tags appear on the card; only recognised filter values create a dedicated Filter Bar button.</p>
 </details>
 
 <details class="aura-term" data-term="grid list layout view switch cards">
@@ -3703,7 +3749,7 @@
 
   <details class="aura-term" data-term="myth tags custom site filter bar appear auto category existing only">
     <summary><strong>❌ Myth:</strong> Auto-generated custom-site tags appear as new filter buttons <span class="aura-term-tag">Myth</span></summary>
-    <p><strong>✅ Reality:</strong> The ✨ Auto-generate tags button tries to match your site to an <strong>existing filter category</strong> (fun, study, security, ai, games, etc.). It does not create new filter buttons. If none of the built-in rules match, it falls back to the domain name or <code>web</code>. New categories are added only by the developer in the source code.</p>
+    <p><strong>✅ Reality:</strong> The ✨ Auto-generate tags button suggests category and topic tags from the URL, name, and description. The filter bar shows the primary categories plus available platforms and integrations, and a few selected sub-tags; arbitrary custom tags remain visible on their cards but do not each create a new filter button.</p>
   </details>
 </section>
 		<!-- ── MYTHS vs REALITY (Batch 3) ───────────────────── -->
@@ -4238,7 +4284,7 @@
 
 <details class="aura-term" data-term="myth tag chips clickable filter bar tags no filter button match cannot filter custom tags">
   <summary><strong>❌ Myth:</strong> Every tag on a card can be clicked to filter <span class="aura-term-tag">Myth</span></summary>
-  <p><strong>✅ Reality:</strong> Tag chips are <strong>purely visual</strong> — they have no click handler. Filtering only happens through the filter bar buttons at the top. Since the filter bar has a fixed set of ~30 categories but cards can carry any tag (e.g. <code>data-visualization</code>, <code>open-source</code>, <code>walking-simulator</code>), many tags shown on cards <strong>have no corresponding filter button</strong>. You can't filter by a tag unless the developer also created a filter button for it.</p>
+  <p><strong>✅ Reality:</strong> Tag chips are <strong>purely visual</strong> — they have no click handler. Filtering happens through the buttons above the cards. The filter bar includes directory categories, available platforms and integrations, and selected sub-tags; other tags (for example <code>data-visualization</code> or <code>walking-simulator</code>) remain visible on cards without adding a separate button for each value.</p>
 </details>
 		<!-- ═══════════ ACCESSIBILITY & PERSISTENCE ═══════════ -->
 
@@ -4374,8 +4420,8 @@
 
 <details class="aura-term" data-term="custom site tags auto generate regex filter mapping categories generateTagsBtn auto-tag">
   <summary><strong>Custom Site Tag Auto-Generation</strong> <span class="aura-term-tag">Feature</span></summary>
-  <p>When adding a custom site, click <strong>✨ Auto-generate tags</strong>. Aura scans the URL, title, and description with ~30 keyword rules — each mapped to a real Filter Bar category (<em>fun, study, security, ai, games, steam, minecraft, music, android, 3d, fonts, torrents, aviation…</em>).</p>
-  <p>The result fills the <strong>Tags</strong> field as comma-separated values. Edit freely before saving. If nothing matches, Aura falls back to the site's domain, then to <code>web</code>. Max <strong>5 tags</strong> kept per site.</p>
+  <p>When adding a custom site, click <strong>✨ Auto-generate tags</strong>. Aura scans the URL, title, and description for category, platform, integration, and topic keywords such as AI, education, gaming, downloaders, Chrome extensions, and resource packs.</p>
+  <p>The result fills the <strong>Tags</strong> field as comma-separated values. Edit freely before saving. If nothing matches, Aura falls back to the site's domain, then to <code>web</code>. Up to <strong>10 suggestions</strong> are kept per site.</p>
 </details>
 
 <details class="aura-term" data-term="custom site position top bottom order newest first insert where to add position dropdown">
@@ -4660,6 +4706,139 @@
       </details>
     </section>
 
+        <!-- ── DIGITAL SAFETY LIBRARY ─────────────────────────── -->
+    <section class="aura-help-section">
+      <h3>🛡️ Digital Safety, Rights &amp; Responsible Living</h3>
+      <p>This reference is general educational guidance, not legal, medical or financial advice. Verify helplines, laws and official links before acting.</p>
+
+      <details class="aura-term" data-term="safety first privacy otp password real name address school phone bank details random forms popups money gifts scams">
+        <summary><strong>Safety First</strong> <span class="aura-term-tag">Safety</span></summary>
+        <p>Never share your real name, address, school, phone number, password, bank details or recovery codes in this app or on a website you do not fully trust. Never send an OTP, UPI PIN, ATM PIN or CVV to a friend, “support” person or stranger.</p>
+        <p>Do not enter details in unexpected forms or pop-ups, especially those promising money, gifts or free game currency. Do not click unknown links or download files from strangers. Avoid “free UC/Robux” and similar offers.</p>
+        <p>Be kind in jokes and pranks. If something online feels frightening or uncomfortable, stop and tell a trusted adult. Take regular screen breaks and follow the 20-20-20 rule.</p>
+      </details>
+
+      <details class="aura-term" data-term="india sms sender id promotional service transactional government P S T G smss suspicious links">
+        <summary><strong>India SMS Sender IDs</strong> <span class="aura-term-tag">India</span></summary>
+        <p>Indian sender IDs may end with a letter: <strong>-P</strong> Promotional, <strong>-S</strong> Service, <strong>-T</strong> Transactional and <strong>-G</strong> Government. A letter describes the sender category, not guaranteed legitimacy.</p>
+        <p>Treat unusual links, prize claims and unexpected OTP requests as suspicious. Do not click links or share personal data or OTPs. Verify important government or business messages through the organisation's official website or app.</p>
+      </details>
+
+      <details class="aura-term" data-term="emergency helpline india 112 police 100 fire 101 ambulance 102 disaster 1070 accident 1073 lpg 1906">
+        <summary><strong>Emergency &amp; Public Safety Helplines</strong> <span class="aura-term-tag">India</span></summary>
+        <p><strong>112</strong> integrated emergency response; <strong>100</strong> Police; <strong>101</strong> Fire; <strong>102</strong> Ambulance. <strong>1070</strong> Relief Commissioner/natural calamities; <strong>1073</strong> Road Accident; <strong>1906</strong> LPG leak; <strong>011-24363260</strong> earthquake/flood/disaster/NDRF support.</p>
+        <p>For immediate danger, call <strong>112</strong>. In an emergency, act immediately rather than waiting to verify this reference. Helplines can change, so confirm current numbers through <a href="https://www.india.gov.in/directory/helpline" target="_blank" rel="noopener noreferrer">India.gov.in Helplines</a>.</p>
+      </details>
+
+      <details class="aura-term" data-term="cybercrime 1930 financial fraud scam cyber crime portal i4c suspect report bank utr evidence screenshot">
+        <summary><strong>Cybercrime &amp; Financial Fraud</strong> <span class="aura-term-tag">Report</span></summary>
+        <p>For immediate financial cyber fraud in India, call <strong>1930</strong> and contact your bank/payment provider immediately. Report through <a href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a> or report a suspicious suspect, account or URL through <a href="https://cybercrime.gov.in/Webform/cyber_suspect.aspx" target="_blank" rel="noopener noreferrer">I4C Cyber Suspect</a>.</p>
+        <p>Preserve screenshots, messages, transaction IDs/UTRs, dates, phone numbers and URLs. Do not edit the original evidence unnecessarily. Never give anyone your OTP, UPI PIN, ATM PIN, CVV or banking password.</p>
+      </details>
+
+      <details class="aura-term" data-term="upi banking payment qr receive money collect request screenshot remote control screen sharing bank payment safety">
+        <summary><strong>UPI, Banking &amp; Payment Safety</strong> <span class="aura-term-tag">Payment</span></summary>
+        <p>You do not need to enter a UPI PIN to receive money. Never approve an unexpected collect/payment request, scan a QR you do not understand, trust a payment screenshot, or install remote-control/screen-sharing software for a refund or support claim.</p>
+        <p>Before paying, check the recipient, amount and purpose in your own bank or UPI app. If money is lost, contact the provider immediately and report it through <strong>1930</strong> and the official cybercrime portal.</p>
+      </details>
+
+      <details class="aura-term" data-term="digital arrest fake government police court rbi customs cbi impersonation video call threat money">
+        <summary><strong>Digital Arrest &amp; Fake Officers</strong> <span class="aura-term-tag">Scam</span></summary>
+        <p>Police, courts or government agencies do not use threatening video calls or unusual payment instructions to prove innocence or avoid arrest. Do not transfer money or stay on a threatening call merely because the caller claims authority.</p>
+        <p>End the call, independently find the organisation through its official website, and tell a trusted adult or family member before an unusual or large payment. Report serious financial fraud immediately.</p>
+      </details>
+
+      <details class="aura-term" data-term="ai deepfake voice clone face photo private consent blackmail threat fake recording verify source">
+        <summary><strong>AI, Deepfakes &amp; Voice Clones</strong> <span class="aura-term-tag">Digital</span></summary>
+        <p>A video, photo or voice recording is not automatically proof. Verify unusual requests through another trusted communication channel and check the original source before forwarding.</p>
+        <p>Never use someone's private photo to create humiliating, sexual or deceptive content. Do not create or share fake content intended to threaten, impersonate or harm. Preserve evidence and report threatening deepfakes or blackmail.</p>
+      </details>
+
+      <details class="aura-term" data-term="password account security passphrase two factor mfa recovery code logged in devices backup codes">
+        <summary><strong>Password &amp; Account Security</strong> <span class="aura-term-tag">Security</span></summary>
+        <p>Use a different strong password/passphrase for important accounts and enable two-factor or multi-factor authentication. Never reveal your login password or recovery code, even to someone posing as support.</p>
+        <p>Keep recovery details updated, store backup codes privately, review logged-in devices regularly and remove access from old devices, apps and services.</p>
+      </details>
+
+      <details class="aura-term" data-term="phone pc windows android browser update app permissions exe bat cmd scr javascript macro remote access backup">
+        <summary><strong>Phone &amp; PC Security</strong> <span class="aura-term-tag">Device</span></summary>
+        <p>Keep systems and browsers updated. Download software only from official stores or trusted developer websites. A torch or wallpaper app should not need microphone, SMS, contacts or broad location access.</p>
+        <p>Be cautious with <strong>.exe, .bat, .cmd, .scr, .js</strong> and macro-enabled files. Never give remote access to a stranger. Back up important files, photos and projects, and lock your device.</p>
+      </details>
+
+      <details class="aura-term" data-term="personal data privacy aadhaar pan passport school id marksheet bank address live location documents consent">
+        <summary><strong>Personal Data &amp; Document Privacy</strong> <span class="aura-term-tag">Privacy</span></summary>
+        <p>Think before uploading or sending Aadhaar-related information, PAN, passport or ID details, marksheets, bank statements, home addresses, live locations or travel tickets. If a person or website does not genuinely need the information, do not provide it.</p>
+        <p>For younger users, never send photos, videos or live locations to strangers or online acquaintances. If anyone requests secret images or threatens to leak chats, stop responding and tell a trusted adult immediately.</p>
+      </details>
+
+      <details class="aura-term" data-term="gaming gamer free uc free robux skins mod apk cheats meeting stranger harassment doxxing blackmail">
+        <summary><strong>Gamer, Marketplace &amp; Meeting Safety</strong> <span class="aura-term-tag">Lifestyle</span></summary>
+        <p>Free UC, Robux, skins and similar offers are often scams. Never share game passwords, OTPs or recovery codes. Avoid modified APKs, cheats and unofficial installers. Do not reveal your school, routine or location in game chat.</p>
+        <p>Never meet an online contact alone or keep a meeting secret. Tell a trusted adult, choose a public place and leave if pressured. Never accept a buyer/seller request that requires an OTP or remote-access software.</p>
+      </details>
+
+      <details class="aura-term" data-term="fake news misinformation rumours exam jobs government disaster screenshot original source forward share correction">
+        <summary><strong>Fake News &amp; Misinformation</strong> <span class="aura-term-tag">Information</span></summary>
+        <p>Do not believe an official-looking screenshot. Check the original source, date and context before reacting or forwarding exam, jobs, government, disaster or public-safety rumours.</p>
+        <p>A search result is not proof. Verify important claims with reliable, official sources. If you discover you shared false information, correct it openly instead of continuing to spread it.</p>
+      </details>
+
+      <details class="aura-term" data-term="copyright piracy plagiarism licence credit open source cracked software copy project attribution">
+        <summary><strong>Copyright, Piracy &amp; Plagiarism</strong> <span class="aura-term-tag">Rights</span></summary>
+        <p>Finding work online does not mean you have permission to reuse it. Check licences and attribution requirements before using code, images, music, fonts or videos.</p>
+        <p>Do not upload pirated/cracked software or copy another developer's project and claim it as your own. Follow open-source licence terms, credit creators and build original work or meaningful improvements.</p>
+      </details>
+
+      <details class="aura-term" data-term="photos chats recordings consent privacy revenge porn intimate embarrassing evidence blackmail reporting">
+        <summary><strong>Photos, Chats &amp; Consent</strong> <span class="aura-term-tag">Privacy</span></summary>
+        <p>Do not publish another person's private photos, chats, phone number, address or location as a prank. Think before screenshotting private conversations and never use intimate or embarrassing material to shame, threaten or blackmail.</p>
+        <p>If preserving evidence of abuse, keep it private and provide it to the appropriate authority or trusted person. Do not publicly expose unnecessary personal details.</p>
+      </details>
+
+      <details class="aura-term" data-term="health medical misinformation prescription influencer viral challenge symptoms emergency qualified doctor">
+        <summary><strong>Health &amp; Medical Information</strong> <span class="aura-term-tag">Health</span></summary>
+        <p>Do not diagnose yourself solely from social media or take prescription medicine because an influencer or stranger recommended it. Avoid dangerous viral challenges and do not publish another person's medical information without a legitimate reason and permission.</p>
+        <p>For serious symptoms or emergencies, seek qualified medical help. Treat unknown health claims as unverified until checked against a reliable source.</p>
+      </details>
+
+      <details class="aura-term" data-term="illegal india drunk driving drug abuse gambling betting cyberbullying harassment doxxing revenge porn obscenity law">
+        <summary><strong>Illegal Habits &amp; Safe Alternatives</strong> <span class="aura-term-tag">India</span></summary>
+        <p>Drunk driving, illegal drugs, real-money betting, cyberbullying, doxxing, obscene threats and sharing private photos without consent can cause serious legal consequences. Public obscenity and online harassment are punishable offences.</p>
+        <p>Choose legal skill-based games, harmless creativity and clean multiplayer conduct. If friends push you into risky or illegal behaviour, decline and step away.</p>
+      </details>
+
+      <details class="aura-term" data-term="child helpline 1098 women 181 ncw 7827170170 consumer 1915 narcotics 1933 disabilites 14456 senior 14567 mental kiran 18005990019 tobacco quit 1800112356">
+        <summary><strong>Important India Support Numbers</strong> <span class="aura-term-tag">Help</span></summary>
+        <p><strong>1098</strong> Child Helpline; <strong>181</strong> Women/Domestic Violence Helpline; <strong>7827170170</strong> National Commission for Women Helpline; <strong>1915</strong> Consumer Helpline; <strong>1930</strong> Cyber Fraud; <strong>1933</strong> National Narcotics Helpline (MANAS).</p>
+        <p><strong>14567</strong> Senior Citizens; <strong>14456</strong> Persons with Disabilities. For tobacco quitting: <strong>1800-112-356</strong>; missed call <strong>011-22901701</strong>. For stress, depression or addiction support: <strong>1800-599-0019</strong> KIRAN. Verify current availability through official sources.</p>
+      </details>
+
+      <details class="aura-term" data-term="5 second check action pay click download install share scan approve otp pin password verify trusted adult">
+        <summary><strong>5-Second STOP/CHECK Rule</strong> <span class="aura-term-tag">Checklist</span></summary>
+        <p>Before an action, ask: Would a trusted adult be comfortable seeing this? Would this embarrass or harm me or someone else? Could it break a law or leak private information? Do I understand the click, download or payment?</p>
+        <p>Check whether someone is rushing or threatening you. Before paying, verify recipient, amount and purpose. Before clicking or installing, verify the source and permissions. If unsure, stop, close or cancel and ask a trusted person. This check never replaces immediate action during a real emergency.</p>
+      </details>
+
+      <details class="aura-term" data-term="golden rule kindness legal respectful zero corruption no bullying no hacking no drugs no gambling no hate no cheating">
+        <summary><strong>Golden Rule &amp; Values</strong> <span class="aura-term-tag">Values</span></summary>
+        <p>Anything done after using Aura Lab should be <strong>kind</strong>, <strong>legal</strong> and <strong>respectful</strong>. Do not bully, cheat, corrupt, steal work, hack, use illegal drugs, gamble with real money or encourage hate.</p>
+        <p>Real pro-gamer and pro-coder behaviour means fair play, giving credit, protecting private information, reporting abuse and building useful work. If an idea breaks kindness, legality or respect, don't do or share it.</p>
+      </details>
+
+      <details class="aura-term" data-term="developer kavyant kumar about creator cares laughs lab codepen windows 11 pixel shooter green world MIT">
+        <summary><strong>About the Developer</strong> <span class="aura-term-tag">About</span></summary>
+        <p>Aura Lab is developed by <strong>Kavyant Kumar</strong>, a student web developer combining code, games and mental-health-friendly ideas. It began from a forked pen and was rebuilt into Cares &amp; Laughs Lab while keeping the original MIT licence and proper credit.</p>
+        <p>Featured projects include Cares &amp; Laughs – Fun Lab, Windows 11 Clone, Click for a Greener World, Pixel Shooter: 100 Stages and more CodePen work by Kavyant Kumar.</p>
+      </details>
+
+      <details class="aura-term" data-term="terms conditions disclaimer legal medical financial helpline change nsfw age 18 external areas liability">
+        <summary><strong>Terms &amp; Safety Disclaimer</strong> <span class="aura-term-tag">Important</span></summary>
+        <p>This lab is for positive, educational experiments. Be kind, avoid harmful pranks and never place private or sensitive information into notes. You are responsible for how you use the ideas, and the creator is not liable for misuse.</p>
+        <p>There are two NSFW (18+) external areas; users below 18 must not enter them. Laws, helplines, platform policies and official details can change. Verify important information through the relevant authority. In an emergency, contact emergency services; for cybercrime, use the official National Cyber Crime Reporting Portal.</p>
+      </details>
+    </section>
+
         <!-- NEW: No Results Message -->
     <div id="auraHelpNoResults" style="display: none; text-align: center; padding: 30px; color: var(--text-muted); font-size: 0.9rem;">
       <span style="font-size: 2rem; display: block; margin-bottom: 10px;">🔍</span>
@@ -4889,35 +5068,7 @@
         FILTER BAR
         =========================================================== -->
         <div class="filter-bar" id="simpleFilterBar">
-            <button class="btn active-filter" onclick="simpleFilter('all')">All</button>
-            <button class="btn" onclick="simpleFilter('fun')">Fun</button>
-            <button class="btn" onclick="simpleFilter('study')">Study</button>
-            <button class="btn" onclick="simpleFilter('security')">Security</button>
-            <button class="btn" onclick="simpleFilter('official')">Official</button>
-            <button class="btn" onclick="simpleFilter('codepen')">CodePen</button>
-            <button class="btn" onclick="simpleFilter('web')">Web</button>
-            <button class="btn" onclick="simpleFilter('productivity')">Productivity</button>
-            <button class="btn" onclick="simpleFilter('tools')">Tools</button>
-            <button class="btn" onclick="simpleFilter('games')">Games</button>
-            <button class="btn" onclick="simpleFilter('pc')">PC</button>
-            <button class="btn" onclick="simpleFilter('steam')">Steam</button>
-            <button class="btn" onclick="simpleFilter('minecraft')">Minecraft</button>
-            <button class="btn" onclick="simpleFilter('music')">Music</button>
-            <button class="btn" onclick="simpleFilter('browser')">Browser</button>
-            <button class="btn" onclick="simpleFilter('3d')">3D</button>
-            <button class="btn" onclick="simpleFilter('android')">Android</button>
-            <button class="btn" onclick="simpleFilter('ai')">AI</button>
-            <button class="btn" onclick="simpleFilter('shopping')">Shopping</button>
-            <button class="btn" onclick="simpleFilter('keyboard')">Keyboard</button>
-            <button class="btn" onclick="simpleFilter('lan')">LAN</button>
-            <button class="btn" onclick="simpleFilter('fonts')">Fonts</button>
-            <button class="btn" onclick="simpleFilter('health')">Health</button>
-            <button class="btn" onclick="simpleFilter('law')">Law</button>
-            <button class="btn" onclick="simpleFilter('watchface')">Watchface</button>
-            <button class="btn" onclick="simpleFilter('torrents')">Torrents</button>
-            <button class="btn" onclick="simpleFilter('qr')">QR</button>
-            <button class="btn" onclick="simpleFilter('dns')">DNS</button>
-            <button class="btn" onclick="simpleFilter('aviation')">Aviation</button>
+            <button class="btn active-filter" type="button" data-filter-value="all">All</button>
         </div>
 
         <div class="container" id="cardsContainer"></div>
@@ -5314,9 +5465,9 @@
     <!-- ===========================================================
     CUSTOM SITE MODAL
     =========================================================== -->
-    <div class="custom-modal-backdrop" id="customSiteModal">
+    <div class="custom-modal-backdrop" id="customSiteModal" role="dialog" aria-modal="true" aria-labelledby="customSiteTitleHeading">
       <div class="custom-modal">
-        <h2>＋ Add Custom Site</h2>
+        <h2 id="customSiteTitleHeading">＋ Add Custom Site</h2>
         <p class="desc">Paste any website URL — we'll auto‑detect its name, description, and icon using the free Microlink API.</p>
 
         <label for="customSiteUrl">Website URL</label>
@@ -5338,7 +5489,7 @@
           <button type="button" id="generateTagsBtn">✨ Auto-generate tags</button>
         </div>
 
-        <details class="custom-details-fields" open>
+        <details class="custom-details-fields">
           <summary>Optional verified site details</summary>
           <p class="desc" style="margin:4px 0 8px;font-size:.72rem">Only enter information you can verify. Do not paste invented ratings or fake reviews.</p>
           <label for="customSiteRating">Rating out of 5</label>
@@ -5856,8 +6007,8 @@
         /* =========================================================
            APP VERSION
            ========================================================= */
-        const APP_VERSION = "2.3.57";
-        const APP_CODENAME = "Learning Without Limits 📚";
+        const APP_VERSION = "2.3.66";
+        const APP_CODENAME = "🚀 Creative Tools & AI Innovation";
 
         function renderAppVersion() {
             const el = document.getElementById("appVersion");
@@ -6026,6 +6177,726 @@ function migrateLegacyCustomSites() {
            SITES DATA — ALL ORIGINAL ENTRIES PRESERVED
            ========================================================= */
         const sitesData = [
+        // 🔔 NOTIFICATIONS & PRODUCTIVITY
+{
+  id: "pushr",
+  title: "pushr",
+  desc: "Send push notifications to your iPhone from scripts and automated workflows.",
+  url: "https://pushr.sh/",
+  image: "https://pushr.sh/favicon.ico",
+  tags: ["notifications", "iphone", "automation", "developer-tools"]
+},
+
+// 🎨 AI ART & CREATIVE TOOLS
+{
+  id: "huashu-art-motion",
+  title: "Huashu Art Motion",
+  desc: "Open-source artistic animation skill featuring 35 art styles and 9 visual storytelling grammars.",
+  url: "https://github.com/alchaincyf/huashu-art-motion/tree/main",
+  image: "https://github.com/favicon.ico",
+  tags: ["ai", "art", "animation", "creative-tools", "github"]
+},
+
+// 🏡 HOME DESIGN & ARCHITECTURE
+{
+  id: "planner-5d",
+  title: "Planner 5D",
+  desc: "Design homes, create floor plans and visualize interior spaces in 2D and 3D.",
+  url: "https://planner5d.com/",
+  image: "https://planner5d.com/favicon.ico",
+  tags: ["home-design", "interior-design", "3d", "architecture"]
+},
+
+// 🤖 AI DEVELOPMENT & AGENT SKILLS
+{
+  id: "skill-distill",
+  title: "Skill Distill",
+  desc: "Open-source project for turning successful Claude Code or Codex sessions into reusable skills for open-weight models.",
+  url: "https://github.com/sybil-solutions/skill-distill",
+  image: "https://github.com/favicon.ico",
+  tags: ["ai", "agent-skills", "coding", "automation", "github"]
+},
+{
+  id: "book-to-skill",
+  title: "Book to Skill",
+  desc: "Convert technical book PDFs into reusable Claude Code skills for studying and working.",
+  url: "https://github.com/virgiliojr94/book-to-skill",
+  image: "https://github.com/favicon.ico",
+  tags: ["ai", "claude", "learning", "pdf", "agent-skills"]
+},
+
+// 💻 WEB DEVELOPMENT & DESIGN
+{
+  id: "ui-ball",
+  title: "UI Ball",
+  desc: "Collection of useful UI components and resources for web developers.",
+  url: "https://uiball.com/",
+  image: "https://uiball.com/favicon.ico",
+  tags: ["web-development", "ui", "components", "design"]
+},
+{
+  id: "aweshell",
+  title: "AweShell CLI",
+  desc: "CLI tool for quickly publishing static websites.",
+  url: "https://aweshell.ai/en",
+  image: "https://aweshell.ai/favicon.ico",
+  tags: ["developer-tools", "cli", "web-development", "deployment"]
+},
+
+// 📚 EDUCATION & MATH
+{
+  id: "math-gpt",
+  title: "MathGPT",
+  desc: "AI-powered math solver and homework helper for understanding mathematical problems.",
+  url: "https://math-gpt.org/",
+  image: "https://math-gpt.org/favicon.ico",
+  tags: ["education", "math", "ai", "homework"]
+},
+{
+  id: "nock",
+  title: "Nock",
+  desc: "On-screen AI teaching assistant for Mac and Windows.",
+  url: "https://heynock.com/",
+  image: "https://heynock.com/favicon.ico",
+  tags: ["ai", "education", "teaching", "desktop-app"]
+},
+
+// 🖼️ IMAGE & TEXT CREATION
+{
+  id: "devault-ascii",
+  title: "Devault ASCII Generator",
+  desc: "Convert images and videos into ASCII art.",
+  url: "https://devault-ascii.pages.dev/ascii-generator/",
+  image: "https://devault-ascii.pages.dev/favicon.ico",
+  tags: ["ascii-art", "image-tools", "video-tools", "creative"]
+},
+
+// 📸 SOCIAL MEDIA TOOLS
+{
+  id: "snaptube-instagram-photo",
+  title: "Snaptube Instagram Photo Downloader",
+  desc: "Online tool for downloading Instagram photos.",
+  url: "https://www.snaptube.com/es/download-instagram-photo/",
+  image: "https://www.snaptube.com/favicon.ico",
+  tags: ["instagram", "photos", "downloader", "social-media"]
+},
+
+// 🎵 MUSIC & AUDIO
+{
+  id: "lark-player",
+  title: "Lark Player",
+  desc: "Music and video player application for Android.",
+  url: "https://www.larkplayer.com/",
+  image: "https://www.larkplayer.com/favicon.ico",
+  tags: ["music", "audio-player", "video-player", "android"]
+},
+        // 🧰 AI SKILLS & DEVELOPER RESOURCES
+{
+  id: "skills-directory",
+  title: "Skills Directory",
+  desc: "Directory of agent skills for Claude AI, with a focus on discovering and using verified skills.",
+  url: "https://www.skillsdirectory.com/",
+  image: "https://www.skillsdirectory.com/favicon.ico",
+  tags: ["ai", "claude", "agent-skills", "developer-tools"]
+},
+
+// 🌱 WELLNESS & PERSONAL DEVELOPMENT
+{
+  id: "innertune-affirmations",
+  title: "Innertune Affirmations",
+  desc: "Affirmation and personal wellness app designed to support positive thinking and daily motivation.",
+  url: "https://play.google.com/store/apps/details?id=com.innertune.app",
+  image: "https://www.google.com/favicon.ico",
+  tags: ["android", "wellness", "affirmations", "self-improvement"]
+},
+
+// 💡 STARTUP IDEAS & RESEARCH
+{
+  id: "loot-drop",
+  title: "Loot Drop",
+  desc: "Explore 1,100+ failed startup case studies to discover business lessons, opportunities and ideas.",
+  url: "https://www.loot-drop.io/",
+  image: "https://www.loot-drop.io/favicon.ico",
+  tags: ["startups", "business", "case-studies", "ideas"]
+},
+
+// 🌍 OSINT & GLOBAL INTELLIGENCE
+{
+  id: "osiris",
+  title: "OSIRIS",
+  desc: "Open-source intelligence platform featuring live flight tracking, maritime information, CCTV layers, satellite data and global incident monitoring.",
+  url: "https://osirisai.live/",
+  image: "https://osirisai.live/favicon.ico",
+  tags: ["osint", "intelligence", "live-tracking", "research", "maps"]
+},
+
+// 🤖 AI DISCOVERY & ALTERNATIVES
+{
+  id: "gofreealts",
+  title: "GoFreeAlts",
+  desc: "Discover free alternatives to paid AI tools and services.",
+  url: "https://gofreealts.com/",
+  image: "https://gofreealts.com/favicon.ico",
+  tags: ["ai", "free-tools", "alternatives", "discovery"]
+},
+          // 🤖 AI TOOLS & DEVELOPER RESOURCES
+{
+  id: "free-token-hub",
+  title: "7.4B Free Token Hub",
+  desc: "GitHub project related to accessing free AI API tokens and resources. Review its code and security before using any credentials.",
+  url: "https://github.com/tashfeenahmed/free",
+  image: "https://github.com/favicon.ico",
+  tags: ["ai", "api", "tokens", "github", "developer-tools"]
+},
+{
+  id: "claude-desktop",
+  title: "Claude Desktop",
+  desc: "Desktop application for using Claude AI on your computer.",
+  url: "https://claude.ai/download",
+  image: "https://claude.ai/favicon.ico",
+  tags: ["ai", "claude", "desktop-app", "productivity"]
+},
+{
+  id: "9router",
+  title: "9Router",
+  desc: "Open-source AI routing tool designed to connect coding assistants to multiple AI providers.",
+  url: "https://github.com/decolua/9router",
+  image: "https://github.com/favicon.ico",
+  tags: ["ai", "ai-router", "coding", "github", "developer-tools"]
+},
+
+// 🧠 GOOGLE AI EDGE GALLERY
+{
+  id: "google-ai-edge-gallery-macos",
+  title: "Google AI Edge Gallery for macOS",
+  desc: "macOS download for Google's AI Edge Gallery, focused on exploring on-device AI models.",
+  url: "https://dl.google.com/google-ai-edge-gallery/macos/dmg/GoogleAIEdgeGallery-0.3.0.dmg",
+  image: "https://www.google.com/favicon.ico",
+  tags: ["google", "ai", "on-device-ai", "macos"]
+},
+{
+  id: "google-ai-edge-gallery-ios",
+  title: "Google AI Edge Gallery for iOS",
+  desc: "iPhone and iPad app for exploring compatible on-device AI models.",
+  url: "https://apps.apple.com/us/app/google-ai-edge-gallery/id6749645337",
+  image: "https://www.google.com/favicon.ico",
+  tags: ["google", "ai", "on-device-ai", "ios"]
+},
+{
+  id: "google-ai-edge-gallery-android",
+  title: "Google AI Edge Gallery for Android",
+  desc: "Android app for experimenting with AI models that can run directly on supported devices.",
+  url: "https://play.google.com/store/apps/details?id=com.google.ai.edge.gallery",
+  image: "https://www.google.com/favicon.ico",
+  tags: ["google", "ai", "on-device-ai", "android"]
+},
+
+// 💾 ROMS & EMULATION
+{
+  id: "romshq",
+  title: "ROMsHQ",
+  desc: "Website associated with retro gaming ROMs and emulation resources. Check copyright and download safety.",
+  url: "https://romshq.com/",
+  image: "https://romshq.com/favicon.ico",
+  tags: ["gaming", "retro-gaming", "emulation", "roms"]
+},
+
+// 🔐 PROTON PRIVACY COLLECTION
+{
+  id: "proton-drive",
+  title: "Proton Drive",
+  desc: "Encrypted cloud storage for securely storing, sharing and accessing files.",
+  url: "https://proton.me/drive",
+  image: "https://proton.me/favicon.ico",
+  tags: ["proton", "privacy", "cloud-storage", "security"]
+},
+{
+  id: "proton-vpn",
+  title: "Proton VPN",
+  desc: "Privacy-focused VPN service designed to protect internet connections.",
+  url: "https://protonvpn.com/",
+  image: "https://protonvpn.com/favicon.ico",
+  tags: ["proton", "vpn", "privacy", "security"]
+},
+{
+  id: "proton-pass",
+  title: "Proton Pass",
+  desc: "Encrypted password manager for managing passwords, identities and secure information.",
+  url: "https://proton.me/pass",
+  image: "https://proton.me/favicon.ico",
+  tags: ["proton", "password-manager", "privacy", "security"]
+},
+{
+  id: "proton-authenticator",
+  title: "Proton Authenticator",
+  desc: "Privacy-focused two-factor authentication app for generating verification codes.",
+  url: "https://proton.me/authenticator",
+  image: "https://proton.me/favicon.ico",
+  tags: ["proton", "authenticator", "2fa", "security"]
+},
+{
+  id: "proton-lumo",
+  title: "Lumo by Proton",
+  desc: "Privacy-focused AI assistant from Proton.",
+  url: "https://proton.me/lumo",
+  image: "https://proton.me/favicon.ico",
+  tags: ["proton", "ai", "privacy", "assistant"]
+},
+{
+  id: "proton-sheets",
+  title: "Proton Sheets",
+  desc: "Encrypted online spreadsheets for organizing and analyzing data.",
+  url: "https://proton.me/drive/sheets",
+  image: "https://proton.me/favicon.ico",
+  tags: ["proton", "spreadsheets", "productivity", "privacy"]
+},
+{
+  id: "proton-docs",
+  title: "Proton Docs",
+  desc: "Secure online document editor for writing and collaborating privately.",
+  url: "https://proton.me/drive/docs",
+  image: "https://proton.me/favicon.ico",
+  tags: ["proton", "documents", "writing", "privacy"]
+},
+{
+  id: "proton-calendar",
+  title: "Proton Calendar",
+  desc: "Private calendar for managing events, appointments and schedules.",
+  url: "https://proton.me/calendar",
+  image: "https://proton.me/favicon.ico",
+  tags: ["proton", "calendar", "planning", "privacy"]
+},
+{
+  id: "proton-mail",
+  title: "Proton Mail",
+  desc: "Encrypted email service focused on privacy and secure communication.",
+  url: "https://proton.me/mail",
+  image: "https://proton.me/favicon.ico",
+  tags: ["proton", "email", "privacy", "security"]
+},
+{
+  id: "proton-meet",
+  title: "Proton Meet",
+  desc: "Privacy-focused video conferencing with end-to-end encryption.",
+  url: "https://proton.me/meet",
+  image: "https://proton.me/favicon.ico",
+  tags: ["proton", "video-conferencing", "meetings", "privacy"]
+},
+{
+  id: "simplelogin",
+  title: "SimpleLogin",
+  desc: "Open-source email alias service for protecting your real email address.",
+  url: "https://simplelogin.io/",
+  image: "https://simplelogin.io/favicon.ico",
+  tags: ["proton", "email", "privacy", "aliases"]
+},
+{
+  id: "proton-wallet",
+  title: "Proton Wallet",
+  desc: "Self-custodial Bitcoin wallet developed by Proton.",
+  url: "https://proton.me/wallet",
+  image: "https://proton.me/favicon.ico",
+  tags: ["proton", "bitcoin", "wallet", "privacy"]
+},
+{
+  id: "standard-notes",
+  title: "Standard Notes",
+  desc: "End-to-end encrypted notes app for securely writing and organizing personal notes.",
+  url: "https://standardnotes.com/",
+  image: "https://standardnotes.com/favicon.ico",
+  tags: ["notes", "productivity", "encryption", "privacy"]
+},
+          // 🎌 ANIME WEBSITES
+{
+  id: "anime-dekho",
+  title: "AnimeDekho",
+  desc: "Website for discovering and watching anime content.",
+  url: "https://animedekho.app/",
+  image: "https://animedekho.app/favicon.ico",
+  tags: ["anime", "entertainment", "streaming"]
+},
+{
+  id: "1xanime",
+  title: "1xAnime",
+  desc: "Anime-focused website for browsing and streaming anime.",
+  url: "https://1xanime.com/",
+  image: "https://1xanime.com/favicon.ico",
+  tags: ["anime", "entertainment", "streaming"]
+},
+{
+  id: "gogoanime3",
+  title: "GoGoAnime",
+  desc: "Third-party website offering anime browsing and streaming.",
+  url: "https://gogoanime3.co/",
+  image: "https://gogoanime3.co/favicon.ico",
+  tags: ["anime", "entertainment", "streaming"]
+},
+{
+  id: "9anime",
+  title: "9Anime",
+  desc: "Third-party anime streaming website.",
+  url: "https://9anime.to/",
+  image: "https://9anime.to/favicon.ico",
+  tags: ["anime", "entertainment", "streaming"]
+},
+{
+  id: "animeflix",
+  title: "AnimeFlix",
+  desc: "Anime-focused entertainment and streaming website.",
+  url: "https://animeflix.app/",
+  image: "https://animeflix.app/favicon.ico",
+  tags: ["anime", "entertainment", "streaming"]
+},
+
+// 📱 ANDROID APK WEBSITES
+{
+  id: "apkdone",
+  title: "APKDone",
+  desc: "Third-party website providing Android APK downloads.",
+  url: "https://apkdone.com/",
+  image: "https://apkdone.com/favicon.ico",
+  tags: ["android", "apk", "apps", "downloads"]
+},
+{
+  id: "apkhome",
+  title: "APKHome",
+  desc: "Website offering Android applications and APK downloads.",
+  url: "https://apkhome.net/",
+  image: "https://apkhome.net/favicon.ico",
+  tags: ["android", "apk", "apps", "downloads"]
+},
+{
+  id: "apkvision",
+  title: "APKVision",
+  desc: "Third-party catalog of Android apps and games.",
+  url: "https://apkvision.com/",
+  image: "https://apkvision.com/favicon.ico",
+  tags: ["android", "apk", "games", "downloads"]
+},
+{
+  id: "andropalace",
+  title: "AndroPalace",
+  desc: "Website focused on Android apps and games.",
+  url: "https://andropalace.org/",
+  image: "https://andropalace.org/favicon.ico",
+  tags: ["android", "apps", "games", "downloads"]
+},
+{
+  id: "apk4all",
+  title: "APK4All",
+  desc: "Third-party website for finding Android APK files.",
+  url: "https://apk4all.com/",
+  image: "https://apk4all.com/favicon.ico",
+  tags: ["android", "apk", "apps", "downloads"]
+},
+
+// 🎮 PC GAMES & GAMING
+{
+  id: "fitgirl-repacks",
+  title: "FitGirl Repacks",
+  desc: "Website known for compressed unofficial PC game repacks. Check copyright and file safety before downloading.",
+  url: "https://fitgirl-repacks.site/",
+  image: "https://fitgirl-repacks.site/favicon.ico",
+  tags: ["pc-gaming", "games", "repacks", "downloads"]
+},
+{
+  id: "acid-play",
+  title: "Acid Play",
+  desc: "Website associated with downloadable PC games and freeware games.",
+  url: "https://acid-play.com/",
+  image: "https://acid-play.com/favicon.ico",
+  tags: ["pc-gaming", "free-games", "downloads"]
+},
+{
+  id: "reapack",
+  title: "ReaPack",
+  desc: "Package manager for discovering and installing extensions and scripts for REAPER.",
+  url: "https://reapack.com/",
+  image: "https://reapack.com/favicon.ico",
+  tags: ["audio", "software", "plugins", "reaper"]
+},
+{
+  id: "g2a",
+  title: "G2A",
+  desc: "Digital marketplace for video game keys, software and other digital products.",
+  url: "https://www.g2a.com/",
+  image: "https://www.g2a.com/favicon.ico",
+  tags: ["gaming", "game-store", "marketplace", "digital-products"]
+},
+{
+  id: "ubisoft",
+  title: "Ubisoft",
+  desc: "Official website of Ubisoft, featuring its games, news, services and gaming ecosystem.",
+  url: "https://www.ubisoft.com/",
+  image: "https://www.ubisoft.com/favicon.ico",
+  tags: ["gaming", "game-developer", "game-publisher", "official"]
+},
+
+// 🎬 MOVIES & ENTERTAINMENT
+{
+  id: "multimovies",
+  title: "MultiMovies",
+  desc: "Third-party website offering movie and entertainment streaming links.",
+  url: "https://multimovies.wtf/",
+  image: "https://multimovies.wtf/favicon.ico",
+  tags: ["movies", "entertainment", "streaming"]
+},
+{
+  id: "vegamovies",
+  title: "VegaMovies",
+  desc: "Third-party movie and television content website. Content authorization may vary.",
+  url: "https://vegamovies17.co.in/",
+  image: "https://vegamovies17.co.in/favicon.ico",
+  tags: ["movies", "tv-shows", "entertainment"]
+},
+{
+  id: "topmovies",
+  title: "TopMovies",
+  desc: "Movie-focused website. Check its current content and services before use.",
+  url: "https://topmovies.com/",
+  image: "https://topmovies.com/favicon.ico",
+  tags: ["movies", "entertainment"]
+},
+{
+  id: "plex-watch",
+  title: "Plex",
+  desc: "Discover movies and TV shows, explore streaming options and access Plex entertainment services.",
+  url: "https://watch.plex.tv/",
+  image: "https://watch.plex.tv/favicon.ico",
+  tags: ["movies", "tv-shows", "streaming", "entertainment"]
+},
+{
+  id: "adobe-photoshop",
+  title: "Adobe Photoshop",
+  desc: "Professional photo editing, image manipulation, retouching and graphic design.",
+  url: "https://www.adobe.com/products/photoshop.html",
+  image: "https://www.adobe.com/favicon.ico",
+  tags: ["adobe", "photo-editing", "design", "creative"]
+},
+{
+  id: "adobe-illustrator",
+  title: "Adobe Illustrator",
+  desc: "Create vector graphics, logos, icons, illustrations and scalable designs.",
+  url: "https://www.adobe.com/products/illustrator.html",
+  image: "https://www.adobe.com/favicon.ico",
+  tags: ["adobe", "vector", "design", "illustration"]
+},
+{
+  id: "adobe-premiere-pro",
+  title: "Adobe Premiere Pro",
+  desc: "Professional video editing for films, YouTube videos and creative projects.",
+  url: "https://www.adobe.com/products/premiere.html",
+  image: "https://www.adobe.com/favicon.ico",
+  tags: ["adobe", "video-editing", "creator", "production"]
+},
+{
+  id: "adobe-express",
+  title: "Adobe Express",
+  desc: "Quickly create posters, presentations, social media graphics and other designs.",
+  url: "https://www.adobe.com/express/",
+  image: "https://www.adobe.com/favicon.ico",
+  tags: ["adobe", "design", "social-media", "templates"]
+},
+{
+  id: "adobe-lightroom",
+  title: "Adobe Lightroom",
+  desc: "Edit, enhance, organize and manage photos with professional photography tools.",
+  url: "https://www.adobe.com/products/photoshop-lightroom.html",
+  image: "https://www.adobe.com/favicon.ico",
+  tags: ["adobe", "photography", "photo-editing", "color-grading"]
+},
+{
+  id: "adobe-acrobat",
+  title: "Adobe Acrobat",
+  desc: "Read, edit, convert, sign and manage PDF documents.",
+  url: "https://www.adobe.com/acrobat.html",
+  image: "https://www.adobe.com/favicon.ico",
+  tags: ["adobe", "pdf", "documents", "productivity"]
+},
+{
+  id: "adobe-after-effects",
+  title: "Adobe After Effects",
+  desc: "Create motion graphics, visual effects, animations and cinematic compositions.",
+  url: "https://www.adobe.com/products/aftereffects.html",
+  image: "https://www.adobe.com/favicon.ico",
+  tags: ["adobe", "motion-graphics", "animation", "visual-effects"]
+},
+{
+  id: "adobe-audition",
+  title: "Adobe Audition",
+  desc: "Record, edit, mix and restore audio for podcasts, music and video production.",
+  url: "https://www.adobe.com/products/audition.html",
+  image: "https://www.adobe.com/favicon.ico",
+  tags: ["adobe", "audio-editing", "music", "production"]
+},
+          {
+  id: "ace-browser",
+  title: "Ace Browser",
+  desc: "A helpful web browser designed to offer AI-powered browsing features and a smarter online experience.",
+  url: "https://ace.ai/",
+  image: "https://ace.ai/favicon.ico",
+  tags: ["browser", "ai", "productivity", "web", "tools"]
+},
+{
+  id: "winlaunch",
+  title: "WinLaunch",
+  desc: "Bring a macOS Launchpad-style application launcher to Windows for quick access to your apps.",
+  url: "https://winlaunch.org/",
+  image: "https://winlaunch.org/favicon.ico",
+  tags: ["windows", "customization", "launcher", "desktop", "productivity"]
+},
+{
+  id: "caveman",
+  title: "Caveman",
+  desc: "An open-source skill and local proxy for AI coding agents that reduces token usage and tool-output overhead while preserving recoverable original content.",
+  url: "https://github.com/JuliusBrussee/caveman",
+  image: "https://github.com/favicon.ico",
+  tags: ["ai", "coding", "agents", "developer-tools", "open-source"]
+},
+{
+  id: "worldcraft",
+  title: "WorldCraft",
+  desc: "An interactive world-building and gaming experience.",
+  url: "https://worldcraft.gg/",
+  image: "https://worldcraft.gg/favicon.ico",
+  tags: ["gaming", "creative", "world-building", "interactive"]
+},
+{
+  id: "scared-by-squares",
+  title: "Scared by Squares",
+  desc: "A browser-based square-themed game and interactive challenge.",
+  url: "https://www.scaredbysquares.com/",
+  image: "https://www.scaredbysquares.com/favicon.ico",
+  tags: ["gaming", "casual", "puzzle", "browser-games"]
+},
+{
+  id: "vercel-v0",
+  title: "v0 by Vercel",
+  desc: "Build websites and full-stack web applications using AI-powered prompts, UI generation and development tools.",
+  url: "https://v0.app/",
+  image: "https://v0.app/favicon.ico",
+  tags: ["ai", "coding", "web-development", "design", "no-code"]
+},
+{
+  id: "openrouter",
+  title: "OpenRouter",
+  desc: "Access and compare multiple AI models through a unified API, with model discovery and centralized integration.",
+  url: "https://openrouter.ai/",
+  image: "https://openrouter.ai/favicon.ico",
+  tags: ["ai", "llm", "api", "models", "developer-tools"]
+},
+{
+  id: "flyway-ascend-to-zero",
+  title: "Ascend to Zero",
+  desc: "Explore Ascend to Zero, a game published by Flyway Games.",
+  url: "https://flywaygames.com/en/game/ascend-to-zero",
+  image: "https://flywaygames.com/favicon.ico",
+  tags: ["gaming", "adventure", "flyway-games", "entertainment"]
+},
+{
+  id: "google-ai-studio",
+  title: "Google AI Studio",
+  desc: "Experiment with Google's Gemini models, build AI-powered applications, prototype prompts and develop using the Gemini API.",
+  url: "https://aistudio.google.com/welcome",
+  image: "https://www.google.com/favicon.ico",
+  tags: ["ai", "google", "gemini", "development", "api", "tools"]
+},
+       {
+  id: "stupido",
+  title: "Stupido",
+  desc: "A simple and lightweight to-do list tool for organizing tasks and staying productive.",
+  url: "https://stupido.com/",
+  image: "https://stupido.com/favicon.ico",
+  tags: ["productivity", "tasks", "todo", "organization", "tools"]
+},
+{
+  id: "eight-shot",
+  title: "Eight Shot",
+  desc: "A digital instant-camera experience designed to capture photos with a limited-shot photography concept.",
+  url: "https://cookedapps.com/eight-shot/",
+  image: "https://cookedapps.com/favicon.ico",
+  tags: ["photography", "camera", "creative", "photos", "apps"]
+},
+{
+  id: "gta-base",
+  title: "GTA Base",
+  desc: "A comprehensive fan resource covering GTA 6, GTA 5, Red Dead Redemption 2 and other Rockstar Games titles.",
+  url: "https://www.gtabase.com/",
+  image: "https://www.gtabase.com/favicon.ico",
+  tags: ["gaming", "gta", "rockstar-games", "guides", "news"]
+},
+{
+  id: "mouse-dpi-analyzer",
+  title: "Mouse DPI Analyzer",
+  desc: "Test and measure your mouse DPI using an online mouse sensitivity analysis tool.",
+  url: "https://mousedpianalyzers.com/",
+  image: "https://mousedpianalyzers.com/favicon.ico",
+  tags: ["gaming", "mouse", "dpi", "hardware", "testing", "tools"]
+},
+{
+  id: "mouse-sensitivity-converter",
+  title: "Mouse Sensitivity Converter",
+  desc: "Convert mouse sensitivity settings between games and calculate equivalent sensitivity values.",
+  url: "https://mousedpianalyzers.com/free-mouse-sensitivity-converter/",
+  image: "https://mousedpianalyzers.com/favicon.ico",
+  tags: ["gaming", "mouse", "sensitivity", "calculator", "fps", "tools"]
+},
+{
+  id: "double-click-tester",
+  title: "Double Click Test",
+  desc: "Check your mouse for unwanted double clicks and test its clicking performance directly in your browser.",
+  url: "https://mousedpianalyzers.com/double-click-tester/",
+  image: "https://mousedpianalyzers.com/favicon.ico",
+  tags: ["gaming", "mouse", "hardware", "testing", "diagnostics"]
+},
+{
+  id: "hourline",
+  title: "Hourline",
+  desc: "A world clock and customization platform featuring widgets, wallpapers and weather information.",
+  url: "https://hourline.app/",
+  image: "https://hourline.app/favicon.ico",
+  tags: ["productivity", "clock", "weather", "wallpapers", "widgets"]
+},
+{
+  id: "over-the-hill-steam",
+  title: "over the hill",
+  desc: "Explore the Steam store page for this off-road exploration game by Funselektor.",
+  url: "https://store.steampowered.com/app/2929250/over_the_hill/",
+  image: "https://store.steampowered.com/favicon.ico",
+  tags: ["gaming", "steam", "racing", "exploration", "off-road"]
+},
+{
+  id: "over-the-hill-official",
+  title: "over the hill Official",
+  desc: "The official Funselektor website for over the hill, an off-road exploration adventure.",
+  url: "https://www.funselektor.com/overthehill",
+  image: "https://www.funselektor.com/favicon.ico",
+  tags: ["gaming", "adventure", "exploration", "off-road", "official"]
+},
+{
+  id: "100000-stars",
+  title: "100,000 Stars",
+  desc: "An interactive visualization of the Milky Way that lets you explore stars and discover the scale of our galaxy.",
+  url: "https://stars.chromeexperiments.com/",
+  image: "https://www.google.com/favicon.ico",
+  tags: ["science", "space", "astronomy", "interactive", "education"]
+},
+        {
+   id: "inflact",
+  title: "Inflact",
+  desc: "An online Instagram toolkit offering social media marketing, profile analysis, content downloading and account management tools.",
+  url: "https://inflact.com/",
+  image: "https://inflact.com/favicon.ico",
+  tags: ["social-media", "instagram", "marketing", "downloader", "analytics", "tools"]
+        },
+      {
+id: "photext",
+title: "Photext AI",
+desc: "An AI-powered creative tool for working with photos and text-based visual content.",
+url: "https://photext.ai/",
+image: "https://photext.ai/favicon.ico",
+ tags: ["ai", "photo-editing", "design", "creative", "images"]
+        },
         {
   id: "classcentral",
   title: "Class Central",
@@ -48734,6 +49605,207 @@ tags: ["study", "web"]
     tags: ["code", "visual"]
   },];
 
+        function getDirectoryTags(site) {
+            const tags = Array.isArray(site.tags)
+                ? site.tags
+                : typeof site.tags === "string" ? site.tags.split(",") : [];
+            return tags.map(tag => String(tag).trim()).filter(Boolean);
+        }
+
+        function getDirectoryCategory(site) {
+            const tags = getDirectoryTags(site).map(tag => tag.toLowerCase());
+            const has = (...values) => values.some(value => tags.includes(value));
+            const text = `${site.title || ""} ${site.desc || ""}`.toLowerCase();
+            if (has("ai") || /\b(ai|artificial intelligence|llm|chatbot|machine learning)\b/.test(text)) return "AI";
+            if (has("gaming", "games", "game", "minecraft") || /\b(gaming|video game|gameplay|minecraft)\b/.test(text)) return "Gaming";
+            if (has("music") || /\b(music|song|audio player|playlist)\b/.test(text)) return "Music";
+            if (has("education", "learning", "study", "online-courses", "courses")
+                || /\b(education|learning|course|tutorial|student|school|study guide)\b/.test(text)) return "Education";
+            if (has("entertainment", "movies", "tv-shows", "streaming", "video", "fun")
+                || /\b(entertainment|movie|film|tv show|streaming|video content|comedy)\b/.test(text)) return "Entertainment";
+            if (has("productivity", "automation", "business", "tools", "development", "coding", "security", "browser")
+                || /\b(productivity|automation|workflow|developer tool|software tool|utility|browser extension)\b/.test(text)) return "Productivity";
+            return "Other";
+        }
+
+        function renderTagFilters() {
+            const filterBar = document.getElementById("simpleFilterBar");
+            if (!filterBar) return;
+
+            const sites = typeof sitesData !== "undefined" ? sitesData : [];
+            const options = [
+                ...["AI", "Entertainment", "Education", "Productivity", "Music", "Gaming", "Other"]
+                    .map(category => ({ type: "category", value: category, label: category })),
+                ...[
+                    ["Web", "Web"], ["Android", "Android"], ["iOS", "iOS"],
+                    ["Windows", "Windows"], ["macOS", "macOS"], ["Linux", "Linux"]
+                ].map(([value, label]) => ({ type: "platform", value, label })),
+                ...[
+                    ["Chrome Extension", "Chrome Extension"], ["Telegram Bot", "Telegram Bot"],
+                    ["API Available", "API Available"], ["CLI", "CLI"]
+                ].map(([value, label]) => ({ type: "integration", value, label })),
+                ...[
+                    ["downloader", "Downloader"], ["text-to-image", "Text-to-Image"],
+                    ["resource-packs", "Resource Packs"]
+                ].map(([value, label]) => ({ type: "tag", value, label })),
+                ...[
+                    ["fun", "Fun"], ["study", "Study"], ["security", "Security"],
+                    ["official", "Official"], ["codepen", "CodePen"], ["tools", "Tools"],
+                    ["games", "Games"], ["pc", "PC"], ["steam", "Steam"],
+                    ["minecraft", "Minecraft"], ["browser", "Browser"], ["3d", "3D"],
+                    ["shopping", "Shopping"], ["keyboard", "Keyboard"], ["lan", "LAN"],
+                    ["fonts", "Fonts"], ["health", "Health"], ["law", "Law"],
+                    ["watchface", "Watchface"], ["torrents", "Torrents"], ["qr", "QR"],
+                    ["dns", "DNS"], ["aviation", "Aviation"]
+                ].map(([value, label]) => ({ type: "tag", value, label }))
+            ];
+            const availableOptions = options.filter(option => sites.some(site => {
+                if (option.type === "category") {
+                    return site.discovery?.primaryCategory === option.value;
+                }
+                if (option.type === "platform") {
+                    return site.technical?.platforms?.includes(option.value);
+                }
+                if (option.type === "integration") {
+                    return site.technical?.integrationsFormats?.includes(option.value);
+                }
+                return getDirectoryTags(site).some(tag => tag.toLowerCase() === option.value);
+            }));
+
+            const fragment = document.createDocumentFragment();
+            const allButton = document.createElement("button");
+            allButton.type = "button";
+            allButton.className = "btn";
+            allButton.dataset.filterValue = "all";
+            allButton.textContent = "All";
+            fragment.appendChild(allButton);
+            availableOptions.forEach(option => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "btn";
+                button.dataset.filterValue = `${option.type}:${option.value}`;
+                button.textContent = option.label;
+                fragment.appendChild(button);
+            });
+            filterBar.replaceChildren(fragment);
+            filterBar.querySelectorAll(".btn").forEach(button => {
+                const isActive = button.dataset.filterValue === activeTagFilter;
+                button.classList.toggle("active-filter", isActive);
+                button.addEventListener("click", () => simpleFilter(button.dataset.filterValue));
+            });
+        }
+
+        function enrichSiteDirectoryMetadata(sites) {
+            const categorized = sites.map(site => ({ site, category: getDirectoryCategory(site) }));
+            const categoryCounts = categorized.reduce((counts, item) => {
+                counts[item.category] = (counts[item.category] || 0) + 1;
+                return counts;
+            }, {});
+
+            categorized.forEach(({ site, category }) => {
+                const tags = getDirectoryTags(site);
+                const url = (() => {
+                    try { return new URL(site.url); } catch { return null; }
+                })();
+                const isGithubRepo = url?.hostname === "github.com" && url.pathname.split("/").filter(Boolean).length >= 2;
+                const platforms = [];
+                const platformTags = {
+                    android: "Android", ios: "iOS", windows: "Windows",
+                    mac: "macOS", macos: "macOS", linux: "Linux", web: "Web"
+                };
+                tags.forEach(tag => {
+                    const platform = platformTags[tag.toLowerCase()];
+                    if (platform && !platforms.includes(platform)) platforms.push(platform);
+                });
+                if (!platforms.length && url && !isGithubRepo) platforms.push("Web");
+
+                const integrations = [];
+                const normalizedTags = tags.map(tag => tag.toLowerCase());
+                if (normalizedTags.includes("chrome-extension")) integrations.push("Chrome Extension");
+                if (normalizedTags.includes("telegram")) integrations.push("Telegram Bot");
+                if (normalizedTags.includes("api") || normalizedTags.includes("apis")) integrations.push("API Available");
+                if (normalizedTags.includes("cli") || normalizedTags.includes("terminal")) integrations.push("CLI");
+                const generatedTags = [
+                    category.toLowerCase(),
+                    ...platforms.map(platform => platform.toLowerCase()),
+                    ...integrations.map(integration => integration.toLowerCase().replace(/\s+/g, "-"))
+                ];
+                const enrichedTags = [...new Set([...generatedTags, ...tags])];
+                const taggedValues = mapping => mapping
+                    .filter(([tag]) => normalizedTags.includes(tag))
+                    .map(([, value]) => value);
+
+                const website = site.url || null;
+                const githubRepo = isGithubRepo ? url.href : null;
+                const existingTrust = site.trust || {};
+                site.accessPricing = {
+                    pricingModel: taggedValues([
+                        ["free", "Free"], ["freemium", "Freemium"], ["paid", "Paid"],
+                        ["one-time-purchase", "One-time Purchase"], ["free-trial", "Free Trial"]
+                    ]),
+                    licenseType: taggedValues([
+                        ["open-source", "Open Source"], ["mit", "MIT"], ["gpl", "GPL"]
+                    ]),
+                    accountRequirement: taggedValues([
+                        ["no-sign-up", "No Sign-up"], ["login-required", "Login Required"], ["waitlist", "Waitlist"]
+                    ])[0] || null,
+                    adsMonetization: taggedValues([
+                        ["ad-free", "Ad-Free"], ["ad-supported", "Ad-Supported"], ["in-app-purchases", "In-App Purchases"]
+                    ]),
+                    ...(site.accessPricing || {})
+                };
+                site.technical = {
+                    platforms, integrationsFormats: integrations,
+                    offlineSupport: normalizedTags.includes("works-offline") ? "Works Offline"
+                        : normalizedTags.includes("cloud-only") ? "Cloud-Only" : null,
+                    dataPrivacy: taggedValues([
+                        ["no-tracking", "No Tracking"], ["local-storage", "Local Storage"],
+                        ["end-to-end-encrypted", "End-to-End Encrypted"]
+                    ]),
+                    ...(site.technical || {})
+                };
+                site.discovery = {
+                    primaryCategory: category,
+                    subTags: enrichedTags,
+                    bestFor: String(site.desc || "").replace(/\s+/g, " ").trim().slice(0, 180),
+                    keyFeatures: [],
+                    alternativesCount: Math.max(0, (categoryCounts[category] || 0) - 1),
+                    ...(site.discovery || {}),
+                    subTags: enrichedTags
+                };
+                site.trust = {
+                    linkStatus: null, lastVerifiedDate: null, releaseAddedDate: null,
+                    curationBadges: [],
+                    ...existingTrust,
+                    externalMetrics: {
+                        githubStars: null, playStoreRating: null, productHuntUpvotes: null,
+                        trustpilotScore: null, trustpilotReviewCount: null,
+                        ...(existingTrust.externalMetrics || {})
+                    },
+                    internalMetrics: {
+                        auraLabUpvotes: null, starRating: null, viewCount: null, bookmarkCount: null,
+                        ...(existingTrust.internalMetrics || {})
+                    }
+                };
+                site.officialLinks = {
+                    website,
+                    githubRepo,
+                    documentation: null,
+                    community: null,
+                    ...(site.officialLinks || {})
+                };
+                site.previewMedia = {
+                    appIcon: site.image || null,
+                    screenshot: null,
+                    demoVideo: null,
+                    ...(site.previewMedia || {})
+                };
+                if (!Array.isArray(site.comments)) site.comments = [];
+            });
+        }
+
+        enrichSiteDirectoryMetadata(sitesData);
+
         /* =========================================================
            JOKES
            ========================================================= */
@@ -49138,25 +50210,36 @@ tags: ["study", "web"]
             const text = ((title || '') + ' ' + (desc || '') + ' ' + (url || '')).toLowerCase();
             const tags = new Set();
 
-            // These regex rules map exactly to your Filter Bar buttons
             const rules = {
-                'fun': /\b(fun|prank|joke|meme|entertainment|comic|relax|riddle|surprise)\b/,
-                'study': /\b(study|learn|education|course|tutorial|student|school|academy|quiz|flashcard|math|science|read|book)\b/,
+                'ai': /\b(ai|artificial intelligence|gpt|llm|neural|chatbot|gemini|copilot|perplexity|claude|machine learning)\b/,
+                'entertainment': /\b(entertainment|movie|film|tv show|streaming|video|comic|meme|joke|music video)\b/,
+                'education': /\b(study|learn|education|course|tutorial|student|school|academy|quiz|flashcard|math|science|read|book)\b/,
+                'productivity': /\b(productivity|task|note|focus|workflow|timer|organize|calendar|todo|schedule|automation)\b/,
+                'music': /\b(music|audio|song|player|sound|podcast|mp3|beat|spotify)\b/,
+                'gaming': /\b(game|gaming|arcade|puzzle|fps|rpg|play|emulator|rom|minecraft)\b/,
+                'downloader': /\b(download|downloader|downloadable|video downloader|media downloader)\b/,
+                'text-to-image': /\b(text.to.image|image generation|ai image|image generator|generate images)\b/,
+                'resource-packs': /\b(resource packs?|texture packs?|minecraft textures?)\b/,
                 'security': /\b(security|privacy|encrypt|vpn|password|fingerprint|firewall|protect|lock|scan)\b/,
                 'official': /\b(official|homepage|corporate|brand|store|download)\b/,
                 'codepen': /\b(codepen|pen\.io|frontend)\b/,
                 'web': /\b(website|browser|online|web.?app|webapp|site)\b/,
-                'productivity': /\b(productivity|task|note|focus|workflow|timer|organize|calendar|todo|schedule)\b/,
                 'tools': /\b(tool|utility|converter|editor|generator|manager|calculator|maker)\b/,
-                'games': /\b(game|gaming|arcade|puzzle|fps|rpg|play|emulator|rom)\b/,
-                'pc': /\b(windows|macos|mac|linux|desktop|pc)\b/,
+                'windows': /\b(windows|desktop pc|pc software)\b/,
+                'macos': /\b(macos|mac os|apple silicon)\b/,
+                'linux': /\b(linux|ubuntu|debian)\b/,
+                'ios': /\b(ios|iphone|ipad|app store)\b/,
                 'steam': /\b(steam|steamcommunity|steampowered)\b/,
                 'minecraft': /\b(minecraft|eaglercraft|block)\b/,
-                'music': /\b(music|audio|song|player|sound|podcast|mp3|beat|spotify)\b/,
                 'browser': /\b(browser|chrome|firefox|edge|extension|addon)\b/,
+                'chrome-extension': /\b(chrome extension|chrome web store)\b/,
+                'telegram': /\b(telegram|telegram bot)\b/,
+                'api': /\b(api|apis|developer endpoint|rest api)\b/,
+                'cli': /\b(cli|command.line|terminal tool)\b/,
+                'works-offline': /\b(offline|works offline|without internet)\b/,
+                'no-tracking': /\b(no tracking|tracker.free|privacy.first)\b/,
                 '3d': /\b(3d|three|webgl|blender|model)\b/,
                 'android': /\b(android|apk|play.?store|f-droid|shizuku)\b/,
-                'ai': /\b(ai|artificial|intelligence|gpt|llm|neural|chatbot|gemini|copilot|perplexity|claude|machine.?learning)\b/,
                 'shopping': /\b(shop|price|buy|deal|discount|ecommerce|cart|checkout)\b/,
                 'keyboard': /\b(keyboard|typing|type|swiftkey|gboard)\b/,
                 'lan': /\b(lan|network|local|wifi|router|server)\b/,
@@ -49170,7 +50253,6 @@ tags: ["study", "web"]
                 'aviation': /\b(aviation|flight|aircraft|plane|pilot)\b/
             };
 
-            // Check text against our exact filter tags
             for (const [tag, regex] of Object.entries(rules)) {
                 if (regex.test(text)) tags.add(tag);
             }
@@ -49187,8 +50269,7 @@ tags: ["study", "web"]
             // Default fallback if absolutely nothing matches
             if (tags.size === 0) tags.add('web');
 
-            // Limit to top 5 tags to keep the card clean
-            return Array.from(tags).slice(0, 5).join(', ');
+            return Array.from(tags).slice(0, 10).join(', ');
         }
         /* =========================================================
            WALLPAPER SYSTEM
@@ -50087,6 +51168,8 @@ saveBtn.addEventListener("click", async () => {                const url = urlIn
                     if (position === "bottom") sitesData.push(site);
                     else sitesData.unshift(site);
                 }
+                enrichSiteDirectoryMetadata(sitesData);
+                renderTagFilters();
 
                 const searchEl = document.getElementById("searchInput");
                 if (searchEl) searchEl.value = "";
@@ -50352,6 +51435,8 @@ saveBtn.addEventListener("click", async () => {                const url = urlIn
             bottomSites.forEach(s => {
                 if (!sitesData.find(x => x.id === s.id)) sitesData.push(s);
             });
+            enrichSiteDirectoryMetadata(sitesData);
+            renderTagFilters();
         }
 
         /* =========================================================
@@ -50362,6 +51447,7 @@ saveBtn.addEventListener("click", async () => {                const url = urlIn
         let notes = {};
         let ratings = {};
         let jokeShares = 0;
+        renderTagFilters();
 
         let userProfile = {
             name: "friend",
@@ -50739,15 +51825,22 @@ if (site.custom) {
 
             const chipsRow = document.createElement("div");
             chipsRow.className = "card-chip-row";
-            let tags = site.tags || [];
+            let tags = site.discovery?.subTags || site.tags || [];
             if (typeof tags === "string") tags = tags.split(",").map(t => t.trim()).filter(Boolean);
             if (Array.isArray(tags)) {
-                tags.forEach(tag => {
+                tags.slice(0, 8).forEach(tag => {
                     const chip = document.createElement("span");
                     chip.className = "card-chip";
                     chip.textContent = tag;
                     chipsRow.appendChild(chip);
                 });
+                if (tags.length > 8) {
+                    const more = document.createElement("span");
+                    more.className = "card-chip card-chip-more";
+                    more.textContent = `+${tags.length - 8}`;
+                    more.setAttribute("aria-label", `${tags.length - 8} more tags`);
+                    chipsRow.appendChild(more);
+                }
             }
 
             textWrap.appendChild(titleEl);
@@ -50863,7 +51956,7 @@ if (site.custom) {
            ========================================================= */
         function applyFilters(reset = true) {
             const q = (activeSearchQuery || "").trim().toLowerCase();
-            const tag = (activeTagFilter || "all").toLowerCase();
+            const filter = activeTagFilter || "all";
 
             const filtered = sitesData.filter(s => {
                 const titleDesc = ((s.title || "") + " " + (s.desc || "")).toLowerCase();
@@ -50871,11 +51964,20 @@ if (site.custom) {
                 if (!matchesSearch) return false;
                 if (activeCollection === "visited" && !visited.includes(s.id)) return false;
                 if (activeCollection === "favorites" && !favorites.includes(s.id)) return false;
-                if (tag === "all") return true;
-                let tags = s.tags || [];
-                if (typeof tags === "string") tags = tags.split(",").map(t => t.trim());
-                if (!Array.isArray(tags)) tags = [];
-                return tags.some(t => String(t).toLowerCase() === tag);
+                if (filter === "all") return true;
+                const separator = filter.indexOf(":");
+                const filterType = separator < 0 ? "tag" : filter.slice(0, separator);
+                const filterValue = (separator < 0 ? filter : filter.slice(separator + 1)).toLowerCase();
+                if (filterType === "category") {
+                    return String(s.discovery?.primaryCategory || "").toLowerCase() === filterValue;
+                }
+                if (filterType === "platform") {
+                    return (s.technical?.platforms || []).some(value => String(value).toLowerCase() === filterValue);
+                }
+                if (filterType === "integration") {
+                    return (s.technical?.integrationsFormats || []).some(value => String(value).toLowerCase() === filterValue);
+                }
+                return getDirectoryTags(s).some(value => value.toLowerCase() === filterValue);
             });
 
             if (!filtered.length && q) {
@@ -50936,11 +52038,8 @@ if (site.custom) {
             document.querySelectorAll(".progress-pill.active").forEach(btn => btn.classList.remove("active"));
             renderCollectionPreview();
             document.querySelectorAll("#simpleFilterBar .btn").forEach(b => b.classList.remove("active-filter"));
-            const btns = Array.from(document.querySelectorAll("#simpleFilterBar .btn"));
-            const activeBtn = btns.find(b => {
-                const label = b.textContent.trim().toLowerCase();
-                return label === type.toLowerCase() || b.textContent === type;
-            });
+            const activeBtn = Array.from(document.querySelectorAll("#simpleFilterBar .btn"))
+                .find(button => button.dataset.filterValue === type);
             if (activeBtn) activeBtn.classList.add("active-filter");
             applyFilters(true);
         }
@@ -51356,6 +52455,158 @@ if (site.custom) {
            UPDATE LOGS
            ========================================================= */
         const updates = [
+{
+  version: "2.3.66",
+  codeName: "🚀 Creative Tools & AI Innovation",
+  date: "29 November 2026",
+  changes: [
+    "Added pushr, a tool for sending push notifications to iPhones from scripts and automated workflows.",
+    "Added Huashu Art Motion, an open-source artistic animation skill featuring 35 art styles and 9 visual storytelling grammars.",
+    "Added Planner 5D for designing homes, creating floor plans and visualizing interiors in 2D and 3D.",
+    "Added Skill Distill, an open-source project for converting AI coding sessions into reusable agent skills.",
+    "Added Book to Skill, a tool for converting technical book PDFs into reusable Claude Code skills.",
+    "Added UI Ball, a collection of UI components and resources for web developers.",
+    "Added AweShell CLI, a command-line tool for publishing static websites.",
+    "Added MathGPT, an AI-powered mathematics solver and homework helper.",
+    "Added Nock, an on-screen AI teaching assistant for Mac and Windows.",
+    "Added Devault ASCII Generator for converting images and videos into ASCII art.",
+    "Added Snaptube Instagram Photo Downloader, an online Instagram photo downloading tool.",
+    "Added Lark Player, an Android music and video player."
+  ]
+},
+{
+  version: "2.3.65",
+  codeName: "🌍 Discovery & Innovation",
+  date: "28 November 2026",
+  changes: [
+    "Added Skills Directory, a directory for discovering AI agent skills.",
+    "Added Innertune Affirmations, an Android wellness and daily motivation app.",
+    "Added Loot Drop, featuring 1,100+ failed startup case studies and business insights.",
+    "Added OSIRIS, an open-source intelligence platform for global tracking and monitoring.",
+    "Added GoFreeAlts, a directory for discovering free alternatives to paid AI tools and services."
+  ]
+},
+{
+  version: "2.3.64",
+  codeName: "🔐 AI, Privacy & Developer Universe",
+  date: "28 November 2026",
+  changes: [
+    "Added 7.4B Free Token Hub, a GitHub project related to free AI API tokens and resources.",
+    "Added Claude Desktop, the desktop application for using Claude AI.",
+    "Added 9Router, an open-source AI routing tool for coding assistants.",
+    "Added Google AI Edge Gallery for macOS, bringing on-device AI experimentation to Mac users.",
+    "Added Google AI Edge Gallery for iOS, enabling on-device AI exploration on iPhone and iPad.",
+    "Added Google AI Edge Gallery for Android, for experimenting with AI models directly on supported devices.",
+    "Added ROMsHQ, a retro gaming ROM and emulation resource.",
+    "Added Proton Drive, encrypted cloud storage.",
+    "Added Proton VPN, a privacy-focused VPN service.",
+    "Added Proton Pass, an encrypted password manager.",
+    "Added Proton Authenticator, a privacy-focused two-factor authentication app.",
+    "Added Lumo by Proton, a privacy-focused AI assistant.",
+    "Added Proton Sheets, encrypted online spreadsheets.",
+    "Added Proton Docs, a secure online document editor.",
+    "Added Proton Calendar, a private calendar and scheduling service.",
+    "Added Proton Mail, encrypted email.",
+    "Added Proton Meet, privacy-focused video conferencing.",
+    "Added SimpleLogin, an email alias service for protecting personal email addresses.",
+    "Added Proton Wallet, a self-custodial Bitcoin wallet.",
+    "Added Standard Notes, an end-to-end encrypted notes application."
+  ]
+},
+{
+  version: "2.3.63",
+  codeName: "🎌 Anime & Entertainment Galaxy",
+  date: "24 November 2026",
+  changes: [
+    "Added AnimeDekho, an anime discovery and streaming website.",
+    "Added 1xAnime, an anime-focused browsing and streaming platform.",
+    "Added GoGoAnime, a third-party anime streaming website.",
+    "Added 9Anime, a third-party anime streaming website.",
+    "Added AnimeFlix, an anime-focused entertainment website.",
+    "Added APKDone, a third-party Android APK download website.",
+    "Added APKHome, a catalog of Android applications and APK downloads.",
+    "Added APKVision, a third-party catalog of Android apps and games.",
+    "Added AndroPalace, a website focused on Android apps and games.",
+    "Added APK4All, a third-party Android APK discovery website.",
+    "Added FitGirl Repacks, a website known for compressed unofficial PC game repacks.",
+    "Added Acid Play, a website associated with downloadable PC and freeware games.",
+    "Added ReaPack, a package manager for REAPER extensions and scripts.",
+    "Added G2A, a digital marketplace for game keys and software.",
+    "Added Ubisoft, the official website for its games, news and services.",
+    "Added MultiMovies, a third-party movie and entertainment streaming website.",
+    "Added VegaMovies, a third-party movie and television content website.",
+    "Added TopMovies, a movie-focused entertainment website.",
+    "Added Plex, a platform for discovering movies, TV shows and streaming options."
+  ]
+},
+
+{
+  version: "2.3.62",
+  codeName: "🎨 Adobe Creative Universe",
+  date: "24 November 2026",
+  changes: [
+    "Added Adobe Photoshop for professional photo editing, retouching and graphic design.",
+    "Added Adobe Illustrator for vector graphics, logos, icons and illustrations.",
+    "Added Adobe Premiere Pro for professional video editing and content production.",
+    "Added Adobe Express for creating posters, presentations and social media designs.",
+    "Added Adobe Lightroom for professional photo editing and organization.",
+    "Added Adobe Acrobat for PDF reading, editing, conversion and document management.",
+    "Added Adobe After Effects for motion graphics, animation and visual effects.",
+    "Added Adobe Audition for audio recording, editing, mixing and restoration."
+  ]
+},
+{
+  version: "2.3.61",
+  codeName: "🌌 AI & Digital Universe",
+  date: "24 November 2026",
+  changes: [
+    "Added Ace Browser, an AI-powered web browser for a smarter browsing experience.",
+    "Added WinLaunch, a macOS Launchpad-style application launcher for Windows.",
+    "Added Caveman, an open-source tool that reduces token usage for AI coding agents.",
+    "Added WorldCraft, an interactive world-building and gaming experience.",
+    "Added Scared by Squares, a browser-based square-themed game and challenge.",
+    "Added v0 by Vercel, an AI-powered platform for building websites and full-stack applications.",
+    "Added OpenRouter, a unified platform for accessing and comparing multiple AI models.",
+    "Added Ascend to Zero, a game published by Flyway Games.",
+    "Added Google AI Studio, a platform for experimenting with Gemini models and building AI applications."
+  ]
+},
+{
+  version: "2.3.60",
+  codeName: "Gaming, Productivity & Cosmic Exploration 🌌",
+  date: "23 November 2026",
+  changes: [
+    "Added Stupido, a simple and lightweight to-do list tool for organizing tasks.",
+    "Added Eight Shot, a digital instant-camera experience built around limited-shot photography.",
+    "Added GTA Base, a comprehensive fan resource covering GTA 6, GTA 5, Red Dead Redemption 2 and other Rockstar Games titles.",
+    "Added Mouse DPI Analyzer, an online tool for testing and measuring mouse DPI.",
+    "Added Mouse Sensitivity Converter, a utility for converting mouse sensitivity settings between games.",
+    "Added Double Click Test, a browser-based tool for checking unwanted mouse double clicks and clicking performance.",
+    "Added Hourline, a customizable world clock platform featuring widgets, wallpapers and weather information.",
+    "Added over the hill on Steam, the store page for Funselektor's off-road exploration game.",
+    "Added over the hill Official, Funselektor's official website for its off-road exploration adventure.",
+    "Added 100,000 Stars, an interactive visualization that lets users explore stars and discover the scale of the Milky Way."
+  ]
+},
+        {
+          version: "2.3.59",
+          codeName: "Interface & Discovery Refresh ✨",
+          date: "23 November 2026",
+          changes: [
+            "Fixed the Add Custom Site dialog layout and made its optional details collapsible by default.",
+            "Added category and platform tags to directory cards, with a compact overflow indicator.",
+            "Expanded custom-site tag suggestions and refreshed directory filter categories."
+          ]
+        },
+        {
+          version: "2.3.58",
+            codeName: "Social Media & Creative AI 🎨",
+              date: "22 November 2026",
+                changes: [
+                    "Added Inflact, an Instagram toolkit featuring social media marketing, profile analysis, content downloading and account management tools.",
+                        "Added Photext AI, an AI-powered creative tool for working with photos and text-based visual content."
+                          ]
+                          },
           {
   version: "2.3.57",
   codeName: "Learning Without Limits 📚",

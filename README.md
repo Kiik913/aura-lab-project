@@ -220,7 +220,7 @@ Creator and developer of AURA LAB.
 
 - Instagram: [@kavyanthub](https://www.instagram.com/kavyanthub/)
 - GitHub: [@Kiik913](https://github.com/Kiik913)
-- YouTube: [CareLabStudio](https://www.youtube.com/)
+- YouTube: [CareLabStudio](https://www.youtube.com/@CareLabStudio)
 
 ---
 

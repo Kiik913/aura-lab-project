@@ -194,9 +194,9 @@ Our values:
 
 AURA LAB is continuously evolving.
 
-### Latest Release: Version 2.3.23
+### Latest Release: Version 2.3.66
 
-**Codename: API Galaxy**
+**Codename: 🚀 Creative Tools & AI Innovation**
 
 Major additions include:
 
